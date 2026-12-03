@@ -13,59 +13,25 @@ The package name is `spelunk-ml`. The command and Python import are both `spelun
 python -m pip install "spelunk-ml[pytorch,arrays,datasets]"
 ```
 
-Homebrew is also supported:
-
-```bash
-brew install sre0089/spelunk/spelunk-ml
-```
-
-Check the install:
-
-```bash
-spelunk --version
-spelunk doctor
-```
+Homebrew packages the base CLI. See the [installation guide](docs/INSTALL.md#homebrew)
+for that option. The pip command above includes the dependencies for this demo.
 
 ## Quickstart
 
-Generate the bundled tiny dataset:
+Clone the example model and generate four sample inputs. Run these commands in the
+same Python environment where you installed Spelunk:
 
 ```bash
+git clone https://github.com/sre0089/spelunk.git
+cd spelunk
 python examples/generate_samples.py
-```
-
-List captureable layers from the example model:
-
-```bash
-spelunk layers --model-path examples/model_factory.py --factory build_model
-```
-
-Capture activations, scan the run, and write reports:
-
-```bash
-spelunk quickstart \
-  --run runs/tiny-autoencoder.spelunk \
-  --model-path examples/model_factory.py \
-  --factory build_model \
-  --dataset examples/samples.npy \
-  --layers encoder
-```
-
-Open the TUI:
-
-```bash
+spelunk capture examples/capture.json
+spelunk scan runs/tiny-autoencoder.spelunk
 spelunk open runs/tiny-autoencoder.spelunk
 ```
 
-Useful TUI shortcuts:
-
-```text
-i   inspect a feature
-c   compare with another recent run
-r   generate and preview reports
-?   show shortcuts
-q   quit
-```
+In the TUI, press `i` to inspect a feature or `?` for shortcuts. The
+[example walkthrough](examples/README.md) also covers layer discovery and reports.
 
 ## Use Your Own Model
 
@@ -77,10 +43,11 @@ import torch
 
 
 def build_model() -> torch.nn.Module:
-    return torch.nn.Sequential(...)
+    return torch.nn.Sequential(torch.nn.Linear(8, 4), torch.nn.ReLU())
 ```
 
-Then run:
+With eight input features per sample saved in `samples.npy`, capture the linear layer
+with the following command.
 
 ```bash
 spelunk quickstart \
@@ -88,8 +55,7 @@ spelunk quickstart \
   --model-path model_factory.py \
   --factory build_model \
   --dataset samples.npy \
-  --layers encoder \
-  --layers bottleneck
+  --layers 0
 ```
 
 If your weights are saved separately, add:
@@ -123,6 +89,7 @@ The main rough edge is that you need to provide a Python model factory and choos
 - [Python API](docs/PYTHON_API.md)
 - [Storage Format](docs/STORAGE_FORMAT.md)
 - [Contributing](docs/CONTRIBUTING.md)
+- [Release notes](https://github.com/sre0089/spelunk/releases)
 - [Support](SUPPORT.md)
 - [Security](SECURITY.md)
 

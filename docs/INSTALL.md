@@ -35,36 +35,19 @@ spelunk doctor
 
 ## Homebrew
 
-One-line install:
+The tap installs the base CLI. For the capture walkthrough, use the pip command above
+with the PyTorch and array dependencies.
 
 ```bash
 brew install sre0089/spelunk/spelunk-ml
-```
-
-Or tap first:
-
-```bash
-brew tap sre0089/spelunk
-brew install spelunk-ml
-```
-
-Verify:
-
-```bash
 spelunk --version
 spelunk doctor
 ```
 
-## From Source
+## From source
 
 ```bash
 git clone https://github.com/sre0089/spelunk.git
 cd spelunk
-python -m pip install -e ".[dev,arrays,datasets,tui]"
-```
-
-Add PyTorch support when needed:
-
-```bash
-python -m pip install -e ".[pytorch]"
+python -m pip install -e ".[dev,pytorch,arrays,datasets]"
 ```

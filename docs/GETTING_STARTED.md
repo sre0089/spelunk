@@ -1,95 +1,18 @@
-# Getting Started
+# Getting started
 
-This guide takes you from a model factory and dataset to a local Spelunk run.
+Follow the [autoencoder example](../examples/README.md) to capture activations from a
+small PyTorch model. For your own model, create a Python factory function that returns
+a `torch.nn.Module`. If the weights live in a separate file, pass `--checkpoint-path`
+when capturing.
 
-## Install
-
-```bash
-python -m pip install "spelunk-ml[pytorch,arrays,datasets]"
-```
-
-Or install with Homebrew:
+List the layer names before choosing which activations to record:
 
 ```bash
-brew install sre0089/spelunk/spelunk-ml
+spelunk layers --model-path model_factory.py --factory build_model
 ```
 
-## 1. Prepare A Model Factory
-
-Spelunk loads PyTorch models through a Python function that takes no arguments and returns a `torch.nn.Module`.
-
-```python
-# model_factory.py
-import torch
-
-
-def build_model():
-    return torch.nn.Sequential(
-        torch.nn.Linear(8, 4),
-        torch.nn.ReLU(),
-        torch.nn.Linear(4, 8),
-    )
-```
-
-For named layers, use module attributes or an `OrderedDict`.
-
-## 2. Prepare Data
-
-Spelunk can load:
-
-- NumPy `.npy`
-- CSV
-- JSONL
-- image folders
-
-For the bundled example:
-
-```bash
-python examples/generate_samples.py
-```
-
-## 3. Discover Layers
-
-```bash
-spelunk layers --model-path examples/model_factory.py --factory build_model
-```
-
-Use the printed layer names in capture commands.
-
-## 4. Capture And Report
-
-```bash
-spelunk quickstart \
-  --run runs/tiny-autoencoder.spelunk \
-  --model-path examples/model_factory.py \
-  --factory build_model \
-  --dataset examples/samples.npy \
-  --layers encoder
-```
-
-If your factory creates the architecture but weights live in a checkpoint file, add `--checkpoint-path weights.pt`.
-
-This captures activations, scans the run, generates Markdown and JSON reports, and prints the TUI command.
-
-## 5. Open The TUI
-
-```bash
-spelunk open runs/tiny-autoencoder.spelunk
-```
-
-Shortcuts:
-
-```text
-i   inspect a feature
-c   compare with another recent run
-r   generate and preview reports
-?   shortcuts
-q   quit
-```
-
-## Reproducible Configs
-
-For repeatable runs, generate a config:
+Use a layer from that output when creating a reusable config. For example, for a layer
+named `encoder` and a NumPy array saved as `samples.npy`:
 
 ```bash
 spelunk init \
@@ -98,10 +21,8 @@ spelunk init \
   --model-path model_factory.py \
   --dataset samples.npy \
   --layers encoder
-```
-
-Then run it:
-
-```bash
 spelunk capture spelunk.json
 ```
+
+Each capture needs a new run directory. See the [capture config reference](CAPTURE_CONFIG.md)
+for checkpoint settings and supported dataset formats.
