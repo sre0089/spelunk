@@ -14,8 +14,7 @@ Start with the README if you are new to the project. These docs are the public r
 
 ## Examples
 
-- [Example Smoke Workflow](EXAMPLE_SMOKE.md): run the bundled tiny model and dataset.
-- [`examples/README.md`](../examples/README.md): the files in the example folder.
+- [Tiny autoencoder walkthrough](../examples/README.md): capture, inspect, and report on an example run.
 
 ## Contribute
 
